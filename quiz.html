@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quizoom</title>
+
+<style>
+
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+  }
+
+  body{
+    font-family:"Poppins", Arial, sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+      linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.92),
+        rgba(255, 255, 255, 0.9)
+      ),
+      url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=80");
+    background-size:cover;
+    background-position:center;
+    padding:20px;
+  }
+
+  .box{
+    width:100%;
+    max-width:900px;
+    background: rgb(255, 255, 255);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0, 0, 0, 0.12);
+  }
+
+  .box h2{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:30px;
+    color: rgb(79, 70, 229);
+  }
+
+  #ques{
+    font-size:22px;
+    margin-bottom:18px;
+    font-weight:600;
+  }
+
+  #optionsBox{
+    list-style:none;
+  }
+
+  .option{
+    background: rgb(255, 255, 255);
+    padding:14px;
+    border-radius:12px;
+    margin:10px 0;
+    cursor:pointer;
+    transition:0.25s;
+    border:1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .option:hover{
+    background-color: rgb(228, 235, 255);
+  }
+
+  button{
+    width:50%;
+    padding:14px;
+    margin:25px auto 0;
+    display:block;
+    background: rgb(79, 70, 229);
+    border:0;
+    color: rgb(255, 255, 255);
+    font-size:18px;
+    border-radius:50px;
+    cursor:pointer;
+  }
+
+  .score-box{
+    text-align:center;
+  }
+
+  #finalScore{
+    font-size:24px;
+    margin:14px 0 20px;
+    font-weight:bold;
+  }
+
+  /* Mobile Responsiveness */
+  @media(max-width:600px){
+    .box{ 
+      padding:25px; 
+    }
+    #ques{ 
+      font-size:18px; 
+    }
+    button{ 
+      width:70%; 
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>🔍Quizoom</h2>
+
+
+  <!-- Quiz box -->
+  <div id="quizBox">
+    <p id="ques">Loading...</p>
+    <ul id="optionsBox"></ul>
+    <button onclick="nextQuestion()">Next</button>
+  </div>
+
+  <!-- Score box -->
+  <div id="scoreBox" class="score-box" style="display:none;">
+    <h2>Quiz Finished</h2>
+    <p id="finalScore"></p>
+    <button onclick="restartQuiz()">Restart Quiz</button>
+  </div>
+</div>
+
+<script>
+
+let questions = [];
+let index = 0;
+let score = 0;
+
+
+async function getQuestions(){
+
+  let res = await fetch("https://opentdb.com/api.php?amount=5&type=multiple");
+  let data = await res.json();
+  
+  questions = data.results;
+
+ 
+  showQuestion();
+}
+
+//Show the Question
+function showQuestion(){
+  let q = questions[index];
+
+  document.getElementById("ques").innerHTML =
+    "Q" + (index + 1) + ". " + q.question;
+
+  let options = q.incorrect_answers.concat(q.correct_answer);
+
+  //To make the Options random
+  for (let i = 0; i < index; i++) {
+    let first = options[0];
+    options.shift();
+    options.push(first);
+  }
+
+  //Create HTML for options
+  let html = options
+    .map(opt => `<li class="option">${opt}</li>`)
+    .join("");
+
+  //Display options
+  document.getElementById("optionsBox").innerHTML = html;
+
+  //Add click event to each option
+  document.querySelectorAll(".option").forEach(opt => {
+    opt.addEventListener("click", () => selectAnswer(opt, q.correct_answer));
+  });
+}
+
+
+function selectAnswer(selected, correct){
+  let all = document.querySelectorAll(".option");
+
+  //Make all options Disable after one click
+  for(let i = 0; i < all.length; i++){
+    all[i].style.pointerEvents = "none";
+  }
+
+  //If selected answer is correct
+  if(selected.innerText === correct){
+    selected.style.background = "green"; 
+    score++;
+  }
+  //If wrong answer is selected
+  else{
+    selected.style.background = "red)"; 
+
+    //Highlight the correct answer
+    for(let j = 0; j < all.length; j++){
+      if(all[j].innerText === correct){
+        all[j].style.background = "rgb(34, 197, 94)";
+      }
+    }
+  }
+}
+
+//Move to next Question
+function nextQuestion(){
+  index++;
+
+  if(index < questions.length){
+    showQuestion();
+  }else{
+    showScore();
+  }
+}
+
+//Show Final Score
+function showScore(){
+  document.getElementById("quizBox").style.display = "none";
+  document.getElementById("scoreBox").style.display = "block";
+
+  document.getElementById("finalScore").innerHTML =
+    "Your Score: " + score + " / " + questions.length;
+}
+
+//Restart the quiz
+function restartQuiz(){
+  index = 0;
+  score = 0;
+
+  document.getElementById("quizBox").style.display = "block";
+  document.getElementById("scoreBox").style.display = "none";
+
+  getQuestions();
+}
+
+
+getQuestions();
+</script>
+
+</body>
+</html>

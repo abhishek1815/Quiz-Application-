@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quizoom</title>
+
+<style>
+
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+  }
+
+  body{
+    font-family: Arial, Helvetica, sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background: rgb(255, 255, 255);
+  }
+
+  /* Background Section */
+  .hero{
+    min-height:100vh;
+    width:100%;
+    background:
+      linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.9),
+        rgba(255, 255, 255, 0.85)
+      ),
+      url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=80");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    flex-direction:column;
+  }
+
+
+  #logo{
+    text-align:center;
+    margin-top:30px;
+    font-family: 'Poppins', sans-serif;;
+    font-size:60px;
+    font-weight:800;
+    color: rgb(79, 70, 229);
+  }
+
+  /* Content Section */
+  .sec{
+    max-width:1100px;
+    margin:auto;
+    padding:60px 40px;
+  }
+
+  .sec h2{
+    color: rgb(79, 70, 229);
+    font-size:22px;
+    margin-bottom:10px;
+    letter-spacing:1px;
+  }
+
+  .sec h1{
+    font-size:52px;
+    line-height:1.2;
+    margin-bottom:20px;
+    color: rgb(17, 24, 39);
+  }
+
+  .sec p{
+    max-width:850px;
+    font-size:20px;
+    line-height:1.6;
+    color: rgb(55, 65, 81);
+  }
+
+  /* Button */
+  button{
+    height:55px;
+    width:170px;
+    margin-top:25px;
+    background: rgb(79, 70, 229);
+    border:none;
+    border-radius:40px;
+    font-size:18px;
+    color: rgb(255, 255, 255);
+    cursor:pointer;
+    transition:0.3s ease;
+  }
+
+  button:hover{
+    background: rgb(109, 93, 252);
+
+  }
+
+
+  /* Mobile Responsive */
+  @media(max-width:768px){
+    .sec{
+    text-align:center;
+    }
+    .sec h1{
+    font-size:38px;
+    }
+    .sec p{
+    font-size:18px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <h1 id="logo">🔍Quizoom</h1>
+
+  <div class="sec">
+    <h2>LET'S START THE QUIZ!</h2>
+    <h1>Dive into a World of Endless Trivia Fun</h1>
+
+    <p>
+      Begin your epic journey filled with exciting challenges and fun learning.
+      Whether you're a casual player or a seasoned trivia master,
+      there's always something new to discover!
+    </p>
+
+    <a href="quiz.html">
+      <button>Start Now</button>
+    </a>
+  </div>
+</section>
+
+</body>
+</html>
